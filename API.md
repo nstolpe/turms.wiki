@@ -54,6 +54,8 @@ The `action` is a callback that will be called by the by `Subscriber.receiveMess
 
   Removes a `Subscription` from the `Hub`.
 
+  Returns true if a `Subscription` was successfully removed, `false` if not.
+
 + **<a name="hub--send-message">sendMessage(message):</a>**
 
   Sends a `Message` to all [`Subscriber`](#subscriber)s listening to `message.type`. If the `message` has `delay` it will be queued. Pass the return value of `Message(options)` or another object with the same properties.
@@ -65,3 +67,7 @@ The `action` is a callback that will be called by the by `Subscriber.receiveMess
   Queues a `Message` to be passed to `sendMessage` after a delay defined in `message.delay`. Called internally by `sendMessage` if `message` has a `delay`. Could also be used externally.
 
   Returns a `Receipt` containing `message` and an active `Timer`. The `Receipt` can be used to cancel a queued `Message`.
+
++ **<a name="hub--cancel-message">cancelMessage(receipt)</a>:**
+
+  Cancels a queued `Message` stored in the `receipt` parameter's `message` property. Returns `true` if a `Message` was canceled, `false` if not.
