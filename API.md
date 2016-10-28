@@ -2,7 +2,7 @@ The *Turms* package is a single object that provides access to constructor funct
 
 ### <a name="message">Message(options)</a>
 
-`Message` is a factory function that returns a `Message` object. It takes an `options` object as an argument. Valid `options` are the [`type`](#message-type), [`data`](#message-data), [`delay`](#message-delay) and [`recipient`](#message-recipient) values that will be used to populate the `Message` object.
+`Message` is a factory function that returns a `Message` object. It takes an `options` object as an argument. Valid `options` are the [`type`](#user-content-message--type), [`data`](#user-content-message--data), [`delay`](#user-content-message--delay) and [`recipient`](#user-content-message--recipient) values that will be used to populate the `Message` object.
 
 The `Message` object is a container object with `type`, `data`, `delay` and `recipient` fields. Aside from `type`, all of the fields are optional, messages can be effectively sent and received without them.
 
@@ -28,11 +28,13 @@ The `Message` object is a container object with `type`, `data`, `delay` and `rec
 
 A `Subscriber` has only one function, `receiveMessage`, which will be called by a `Hub` when a `Message` has been sent that a registered `Subscriber` listens to.
 
-`receiveMessage` calls the `action` defined in a `Subscription` with the `Subscriber` set as `thisArg` for the function stored in `action`.
-
-`receiveMessage` could also be called directly on a `Subscriber`.
-
 Since `Subscriber` doesn't do anything besides receive messages, typical usages involves extending the `Subscriber` object returned from the factory, or by adding `receiveMessage` to `obj` with `Object.assign(obj, Turms.Subscriber())`.
+
++ **<a name="subscriber--receive-message">receiveMessage(action, message)</a>**
+
+  `receiveMessage` calls the `action` defined in a `Subscription` with the `Subscriber` set as `thisArg` for the function stored in `action`.
+
+  `receiveMessage` could also be called directly on a `Subscriber`.
 
 ### <a name="hub">Hub()</a>
 
@@ -56,6 +58,10 @@ The `action` is a callback that will be called by the by `Subscriber.receiveMess
 
   Sends a `Message` to all [`Subscriber`](#subscriber)s listening to `message.type`. If the `message` has `delay` it will be queued. Pass the return value of `Message(options)` or another object with the same properties.
 
+  Returns a `Receipt`. If `message` has `delay`, the `Receipt` will store an active `Timer`, otherwise it will have only `message`. 
+
 + **<a name="hub--queue-message">queueMessage(message)</a>:**
 
-  Queues a `Message` to be passed to `sendMessage` after a delay defined in `message.delay`.
+  Queues a `Message` to be passed to `sendMessage` after a delay defined in `message.delay`. Called internally by `sendMessage` if `message` has a `delay`. Could also be used externally.
+
+  Returns a `Receipt` containing `message` and an active `Timer`. The `Receipt` can be used to cancel a queued `Message`.
