@@ -1,8 +1,8 @@
 The *Turms* package is a single object that provides access to constructor functions for `Message`, `Subscriber` and `Hub` objects.
 
-### <a name="message">Message</a>
+### <a name="message">Message(options)</a>
 
-`Message` is a factory function that returns a `Message` object. It takes an `options` object as an argument. Valid `options` are the `type`, `data`, `delay` and `recipient` values that will be used to populate the `Message` object.
+`Message` is a factory function that returns a `Message` object. It takes an `options` object as an argument. Valid `options` are the [`type`](#message-type), [`data`](#message-data), [`delay`](#message-delay) and [`recipient`](#message-recipient) values that will be used to populate the `Message` object.
 
 The `Message` object is a container object with `type`, `data`, `delay` and `recipient` fields. Aside from `type`, all of the fields are optional, messages can be effectively sent and received without them.
 
@@ -22,9 +22,9 @@ The `Message` object is a container object with `type`, `data`, `delay` and `rec
 
   A specific object that should be the only recipient of the message being sent. The recipient object should have a `receiveMessage` method and be registered with the `Hub` the message is being sent through.
 
-### <a name="subscriber">Subscriber</a>
+### <a name="subscriber">Subscriber()</a>
 
-`Subscriber` is a factory function that will return a `Subscriber` object.
+`Subscriber` is a factory function that returns a `Subscriber` object.
 
 A `Subscriber` has only one function, `receiveMessage`, which will be called by a `Hub` when a `Message` has been sent that a registered `Subscriber` listens to.
 
@@ -34,15 +34,19 @@ A `Subscriber` has only one function, `receiveMessage`, which will be called by 
 
 Since `Subscriber` doesn't do anything besides receive messages, typical usages involves extending the `Subscriber` object returned from the factory, or by adding `receiveMessage` to `obj` with `Object.assign(obj, Turms.Subscriber())`.
 
-### <a name="hub">Hub</a>
+### <a name="hub">Hub()</a>
 
-A `Hub` is where most of *Turms* logic takes place. A `Subscriber` can subscribe with a `Hub` via `addSubscription`. A `subscription` object will be returned by `addSubscription`, and this can later be used to unsubscribe by passing it to `removeSubscription`.
+`Hub` is factory function that returns a `Hub`object.
+
+Most of *Turms* logic takes place inside a `Hub`. A `Subscriber` can subscribe with a `Hub` via `addSubscription`. A `subscription` object will be returned by `addSubscription`, and this can later be used to unsubscribe by passing it to `removeSubscription`.
 
 + **<a name="hub--add-subscription">addSubscription(subscriber, messageType, action)</a>:**
 
-  Takes a `Subscriber` object and registers it to listen for any `Message` whose `type` field corresponds to the `messageType` parameter. `action` is the callback that will be called by the `Subscriber` object's `receiveMessage` function. When called, `action` will see the `Subscriber` as `this` and takes the `Message` being sent as its argument.
+  Takes a `Subscriber` object and registers it to listen for any `Message` whose `type` field corresponds to the `messageType` parameter.
 
-  Returns the created `Subscription` object, which can be used with [`removeSubscription`](#remove-subscription).
+The `action` is a callback that will be called by the by `Subscriber.receiveMessage`. When called, `action` will see the `Subscriber` as `this` and takes the `Message` being sent as its argument, making the `Message` and `Subscriber` accessible inside `action`.
+
+  `addSubscription`Returns the created `Subscription` object, which can be used with [`removeSubscription`](#remove-subscription).
 
 + **<a name="hub--remove-subscription">removeSubscription(subscription)</a>:**
 
@@ -50,7 +54,7 @@ A `Hub` is where most of *Turms* logic takes place. A `Subscriber` can subscribe
 
 + **<a name="hub--send-message">sendMessage(message):</a>**
 
-  Sends a `Message` to all `Subscriber`s listening to `message.type`. If the `message` has `delay` it will be queued. Pass the return value of `Message(options)` or another object with the same properties.
+  Sends a `Message` to all [`Subscriber`](#subscriber)s listening to `message.type`. If the `message` has `delay` it will be queued. Pass the return value of `Message(options)` or another object with the same properties.
 
 + **<a name="hub--queue-message">queueMessage(message)</a>:**
 
