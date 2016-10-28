@@ -2,17 +2,19 @@ The *Turms* package is a single object that provides access to constructor funct
 
 ### <a name="message">Message(options)</a>
 
-`Message` is a factory function that returns a `Message` object. It takes an `options` object as an argument. Valid `options` are the [`type`](#user-content-message--type), [`data`](#user-content-message--data), [`delay`](#user-content-message--delay) and [`recipient`](#user-content-message--recipient) values that will be used to populate the `Message` object.
+`Message` is a factory function that returns a `Message` object. It takes an `options` object as an argument. 
 
-The `Message` object is a container object with `type`, `data`, `delay` and `recipient` fields. Aside from `type`, all of the fields are optional, messages can be effectively sent and received without them.
+  Valid `options` peroperties are [`type`](#user-content-message--type), [`data`](#user-content-message--data), [`delay`](#user-content-message--delay) and [`recipient`](#user-content-message--recipient). Their values will be used to populate the `Message` object.
+
+The `Message` object is a container object with [`type`](#user-content-message--type), [`data`](#user-content-message--data), [`delay`](#user-content-message--delay) and [`recipient`](#user-content-message--recipient) fields. The `type` field is required, the others are optional.
 
 + **<a name="message--type">type</a>:**
 
-  A string that defines the type of the message message. It is used by the `Hub` when defining subscriptions or  routing messages to recipients.
+  A string that defines the type of the message message. Used by the `Hub` when defining subscriptions or  routing messages.
 
 + **<a name="message--data">data</a>:**
 
-  The content of the message that can be acted on by a `Subscriber` in its `receiveMessage` method.
+  The content of the message that can be acted on by a `Subscriber` in its `receiveMessage` method. Can be a `String`, `Object`, `Number`, etc..
 
 + **<a name="message--delay">delay</a>:**
 
@@ -20,7 +22,7 @@ The `Message` object is a container object with `type`, `data`, `delay` and `rec
 
 + **<a name="message--recipient">recipient</a>:**
 
-  A specific object that should be the only recipient of the message being sent. The recipient object should have a `receiveMessage` method and be registered with the `Hub` the message is being sent through.
+  A specific object that should be the only recipient of the message being sent. The recipient object should have a `receiveMessage` method and be subscribed to the `Message.type` at the same `Hub` the `Message` is sent through.
 
 ### <a name="subscriber">Subscriber()</a>
 
