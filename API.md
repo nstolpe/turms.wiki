@@ -48,7 +48,7 @@ Most of *Turms* logic takes place inside a `Hub`. A `Subscriber` can subscribe w
 
 The `action` is a callback that will be called by the by `Subscriber.receiveMessage`. When called, `action` will see the `Subscriber` as `this` and takes the `Message` being sent as its argument, making the `Message` and `Subscriber` accessible inside `action`.
 
-  `addSubscription`Returns the created `Subscription` object, which can be used with [`removeSubscription`](#remove-subscription).
+  `addSubscription`Returns the created `Subscription` object, which can be used with [`removeSubscription`](#user-content-hub--remove-subscription).
 
 + **<a name="hub--remove-subscription">removeSubscription(subscription)</a>:**
 
